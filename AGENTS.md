@@ -36,3 +36,16 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Product Quality Standards
+
+All development must follow the applicable requirements in
+`docs/PRODUCT-QUALITY-CHECKLIST.md`.
+
+- Consult relevant checklist sections before implementing features.
+- Include applicable requirements in acceptance criteria.
+- Preserve previously verified functionality.
+- Document unimplemented, blocked or deferred requirements.
+- Never mark a requirement as verified without supporting evidence.
+- Do not expand the agreed project scope without approval.
+- Avoid unnecessary repeated testing and unrelated refactoring.

@@ -1,0 +1,198 @@
+.skip{position:absolute;top:6px;left:8px;z-index:10;background:white;padding:12px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+main:focus{outline:none}
+:where([id^="service-"],#privacy,#terms){scroll-margin-top:36px}
+#kundila:focus-visible{outline-offset:-5px}
+.horizon a{min-height:48px;padding-right:18px}
+.horizon a:is(:hover,:focus-visible) svg{border-color:var(--lime);background:var(--sea);color:var(--lime)}
+.portrait{background:var(--surface-dark) url(/architecture.jpg) center/cover}
+.portrait img{position:absolute;inset:0}
+.mast nav button[data-active],.mast .links a[aria-current]{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+.mast .links a[aria-current]:after{display:none}
+.mast .mega{transform-origin:top;transition-timing-function:cubic-bezier(.22,.74,.22,1)}
+.mast .mega .links a:is(:focus-visible,:hover){border-top-color:var(--green)}
+.links a:is(:focus-visible,:hover) b svg{transform:translate(3px,-3px)}
+.mast .mega .feature{position:relative;overflow:hidden;isolation:isolate;background:var(--surface-dark)}
+.mast .mega .feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 10%,rgb(var(--shadow) / 96%)),url(/architecture.jpg) center/cover}
+.mast .feature.Company:before{background-image:linear-gradient(transparent,rgb(var(--shadow) / 96%)),url(/office.jpg)}
+.mast nav .feature:hover:before{transform:scale(1.04)}
+.mast nav .feature:focus-visible{outline-offset:3px}
+@media(min-width:1001px){
+ .immersive .disclosure button[data-active]{color:var(--lime)}
+ .mega{max-height:calc(100dvh - var(--bar));overflow-y:auto}
+}
+@media(max-width:1000px){
+ .mast .mega{overflow:hidden}
+ .mast .mega .links a{padding:12px 6px}
+ .mast nav .links a:focus-visible{outline-offset:-3px}
+ .mast nav.open .disclosure button[aria-expanded=true]{color:var(--green)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:has(#kundila:target){scroll-behavior:smooth}
+ .horizon a svg{animation:beckon 2.6s cubic-bezier(.44,0,.35,1) 2}
+ @keyframes beckon{0%,70%,100%{transform:translateY(0)}35%{transform:translateY(6px)}}
+ .mast .links svg,.mast .feature:before,.horizon svg{transition:transform .46s ease-out,background-color .24s,border-color .24s}
+}
+@media(prefers-reduced-motion:reduce){
+ .mast nav,.mast nav.open .mega,.mast .mega,.disclosure button svg{transition:none}
+ .portrait img{animation:none}
+}
+
+.journal{background:var(--ivory);color:var(--text);--gutter:clamp(54px,7.5vw,120px)}
+.journal h1,.journal h2,.journal h3,.journal summary,.access .auth h1{
+ font:440 clamp(45px,6vw,98px)/1.02 var(--serif);letter-spacing:-.05em;margin:0
+}
+.journal em{color:var(--green);font-weight:360}
+.chapter{padding-top:var(--gutter)}
+.chapter h1{font-size:clamp(62px,9vw,152px);margin:36px 0 18px;line-height:.97}
+.chapter p{max-width:46ch;font-size:clamp(18px,1.65vw,25px);margin:0 0 0 32%}
+.widePrint{height:clamp(245px,31vw,520px);position:relative;margin-top:64px;overflow:hidden}
+.widePrint img{object-fit:cover;object-position:center 54%}
+.aboutSpread,.indexSpread,.nextStep .wrap{display:grid;gap:8%;align-items:center;grid-template-columns:40% 52%}
+.aboutSpread{padding-block:var(--gutter)}
+.aboutSpread h2{margin:36px 0 20px}
+.aboutSpread p{font-size:18px;max-width:44ch}
+.aboutSpread .portrait{position:relative;top:auto;height:auto;aspect-ratio:4/5}
+.indexSpread{grid-template-columns:32% 60%;align-items:start;padding-block:var(--gutter)}
+.indexSpread+.indexSpread{padding-top:0}
+.indexSpread h2,.nextStep h2{font-size:clamp(38px,4.4vw,74px);text-wrap:balance}
+.indexSpread h2{position:sticky;top:44px}
+.indexSpread details,.indexSpread article:not(.serviceLine){padding:24px 0;border-top:1px solid #bfcfc6}
+.indexSpread summary,.indexSpread article:not(.serviceLine) h3{font-size:clamp(25px,2.25vw,38px);line-height:1.22;letter-spacing:-.03em}
+.indexSpread summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;list-style:none}
+.indexSpread summary::-webkit-details-marker{display:none}
+.indexSpread summary:after{content:"+";color:var(--green);font:350 28px var(--body)}
+.indexSpread details[open] summary:after{content:"−"}
+.indexSpread :target{border-color:var(--green)}
+.indexSpread :target h3,.indexSpread summary:hover{color:var(--green)}
+.journal .serviceLine{grid-template-columns:36px 1fr}
+.journal .serviceLine p{margin-bottom:0}
+.journal .serviceLine>div{min-width:0}
+.journal h3,.journal h2{overflow-wrap:anywhere}
+.nextStep{background:var(--sea);color:white;padding-block:clamp(56px,7vw,110px)}
+.nextStep .wrap{grid-template-columns:62% 30%}
+.nextStep .btn{justify-self:end;color:var(--text);background:var(--lime)}
+.nextStep .btn:hover{background:white}
+@media(max-width:820px){
+ .chapter p{margin:0}
+ .aboutSpread,.indexSpread,.nextStep .wrap{grid-template-columns:1fr;gap:32px}
+ .indexSpread h2{position:static}
+ .nextStep .btn{justify-self:start}
+ .widePrint{margin-top:38px}
+ .journal .portrait{width:100%;max-height:420px}
+ .journal .serviceLine{grid-template-columns:26px 1fr}
+ .journal .serviceLine h3{font-size:clamp(24px,5.9vw,34px)}
+ .chapter h1{font-size:clamp(44px,11.8vw,86px)}
+ .chapter p,.aboutSpread p{font-size:16px}
+ .journal h2{font-size:clamp(32px,9.3vw,56px)}
+ .journal summary{font-size:24px}
+}
+
+
+/* Isolated preview workspaces */
+/* Next can keep hidden routes mounted. Only the route shell owns its layout. */
+.publicShell,.customerShell,.adminShell,.access{min-height:100vh;min-height:100dvh}
+.access{display:flex;flex-direction:column;background:var(--ivory)}
+.access header,.access header>a:last-child,.workspace .wrap,.workspace a,.access .authLinks{display:flex;align-items:center;gap:8px}
+.access header{padding:24px 0;justify-content:space-between;border-color:#ccd6ce;background:none}
+.access header>a:last-child,.workspace a{min-height:44px;font-size:14px}
+.access main{flex:1;display:grid;align-items:center;padding-block:clamp(22px,5dvh,64px)}
+.authBody{width:min(90%,460px);margin:auto;min-width:0}
+.access .auth{width:100%;margin:0;border-radius:0;padding:12px 0;box-shadow:none;border:0;background:none}
+.access .auth h1{font-size:clamp(39px,5vw,64px);letter-spacing:-.055em}
+.auth fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:14px}
+.access .auth input:disabled{color:var(--ink);background:#edf0ea;border:1px solid #c0ccc6;opacity:1}
+.access .authLinks{justify-content:center;flex-wrap:wrap;gap:12px 24px;font-size:13px;color:var(--text);padding:12px 0 0}
+.access .authLinks a{padding:10px 0}
+.access .authLinks a:hover{color:var(--green);text-decoration:underline}
+.workspace{background:var(--surface-dark);color:var(--on-dark);border:0}
+.workspace .wrap{justify-content:space-between;padding-block:18px;flex-wrap:wrap}
+.workspace a:hover{color:var(--lime)}
+.adminView .section{max-width:1140px}
+.adminView .section h1{font-size:clamp(32px,4vw,52px)}
+.customerShell>main .section{padding-block:clamp(32px,3.6vw,68px) 70px}
+.customerShell>main .section .balances{
+ background:var(--surface-dark);border-radius:14px;
+ margin-block:22px 30px;padding:clamp(22px,3.2vw,52px);
+ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+ align-items:center
+}
+.customerShell>main .section .balances strong{font:650 clamp(32px,3.3vw,53px)/1.2 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.customerShell>main .section .balances>div+div strong{font-size:clamp(23px,2.1vw,34px)}
+.balances span{display:block;color:#dceadf;font-size:13px;margin-top:6px}
+.customerShell>main .section .heading{margin-top:32px}
+.customerShell>main .section .heading a{padding-block:12px}
+.customerShell>main .section .panel:has(.record){margin-block:12px 36px;padding-block:4px}
+.panel.entries .record,.investments .record{padding-block:18px}
+.activity .row{margin:22px 0 6px}
+.activity input,.activity select{min-height:48px;border-color:#899aa2}
+.activity .row input{flex:1;min-width:140px}
+.activity .clear{padding:10px 8px;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;color:var(--green)}
+.matches{font-size:14px;margin:10px 0;min-height:24px}
+.entries,.investments{font-variant-numeric:tabular-nums}
+.investments .record strong .basis{display:block;font-size:12px}
+.record [data-state]{font-weight:600}
+.panel .record{background-clip:padding-box}
+.skeleton>div{height:62px;background:#e2eae6;border-radius:8px;margin:14px 0}
+.skeleton>div:first-of-type{height:125px}
+.skeleton span{color:var(--ink);font-weight:500}
+.experience .skeleton{min-height:380px;color:var(--text)}
+@media(prefers-reduced-motion:no-preference){
+ .skeleton>div{animation:waitForPage 1.3s ease-in-out alternate 3}
+ @keyframes waitForPage{to{opacity:.5}}
+}
+@media(min-width:1001px){
+ .customerShell{display:grid;grid-template-columns:242px minmax(0,1fr)}
+ .portal .bar nav{gap:6px}
+ .portal .bar nav a:active{transform:translateY(1px)}
+ .portal .bar nav a:last-child{margin-top:clamp(10px,7vh,58px)}
+}
+@media(max-width:720px){
+ .customerShell>main .section .balances{grid-template-columns:1fr;gap:14px;padding:22px}
+ .customerShell>main .section .balances>div+div{border-left:none;border-top:1px solid #ffffff38;padding:14px 0 0}
+ .customerShell>main .section .balances strong{font-size:clamp(29px,8vw,38px)}
+ .customerShell>main .section .balances>div+div strong{font-size:24px}
+ .panel.entries .record,.investments .record{padding-block:15px}
+ .activity .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .activity .row input{grid-column:1/-1;width:100%;min-width:0}
+ .activity .row select{width:100%}
+ .activity input,.activity select{font-size:16px}
+ .record [data-state]{letter-spacing:0}
+ .customerShell>main .section .heading{margin-top:20px}
+ .customerShell>main .section .row:has(>.btn){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .customerShell>main .section .panel{padding-inline:15px}
+ .record strong{font-size:14px}
+}
+@media(max-width:420px){
+ .workspace .wrap{display:grid;gap:0;padding-block:12px}
+ .access header{width:92%;gap:0}
+ .access header>a:last-child{font-size:13px;gap:3px}
+ .access .authLinks{gap:14px}
+ .customerShell>main .section .panel{padding-inline:12px}
+ .record strong{font-size:13px}
+}
+@media(max-width:374px){
+ .record .activityIcon{display:none}
+ .record>div:has(.activityIcon){display:block}
+ .record>div time{white-space:nowrap}
+ .record>div p{grid-column:auto}
+ .customerShell>main .request h2{font-size:25px}
+}
+
+.portal .bar nav a:focus-visible{outline-offset:2px}
+.customerShell>main .accountState a{padding:5px 0}
+.balances strong,.record strong{font-family:var(--body);font-variant-numeric:tabular-nums}
+.journal .serviceLine h3{font:440 clamp(28px,3vw,48px)/1.12 var(--serif);letter-spacing:-.045em;margin:0}
+.request .btn,.auth .btn{white-space:normal;text-align:center}
+@media(max-width:600px){
+ .journal .serviceLine h3{font-size:clamp(23px,6vw,28px)}
+ .indexSpread summary{padding-block:4px}
+ .journal .serviceLine{gap:10px}
+ .journal .kicker{font-size:11px;letter-spacing:1.1px}
+ .aboutSpread .portrait{height:100vw}
+ .customerShell>main .section .row .btn svg{flex-shrink:0}
+}
+@media(max-width:380px){
+ .balances strong{overflow-wrap:anywhere}
+ .journal .serviceLine p{font-size:15px}
+}

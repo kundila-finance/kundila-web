@@ -1,7 +1,7 @@
-﻿import {Section} from "../../../ui";
+import {Section,Checks} from "../../../ui";
+
+export const metadata = {title:"Verification | Kundila"};
 
 export default function Page(){
- return <Section title="Verification"><p>Simulated account data</p>
- <ol className="panel"><li>Account profile · Complete</li><li>Identity check · In review</li><li>Bank account check · Pending</li></ol>
- </Section>
+ return <Section title="Verification"><p>Simulated account data · No documents required</p><Checks/></Section>
 }

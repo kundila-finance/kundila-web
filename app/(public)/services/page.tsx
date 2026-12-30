@@ -1,6 +1,15 @@
-﻿import {Section} from "../../ui";
-import Link from "next/link";
-import {services} from "../../data";
-export default function Page(){
- return <Section title="Our services">{services.map(([name,copy],i)=><article className="panel" id={"service-"+i} key={name}><h2>{name}</h2><p>{copy}</p></article>)}<h2>Customer account services</h2><p>Explore simulated deposits and withdrawals, check activity and review investment records.</p><Link className="btn" href="/dashboard">Preview dashboard</Link></Section>
+import {Chapter,NextStep,ServiceIndex} from "../../chapter";
+
+export const metadata={title:"Services | Kundila"};
+
+export default function Services(){
+ return <div className="journal">
+  <Chapter label="Investment services" title="Our" accent="services." picture="/architecture.jpg"
+   copy="Explore stockbroking, portfolio management, financial advisory and research for individuals and businesses."/>
+  <section className="wrap indexSpread">
+   <h2>Investment services</h2>
+   <ServiceIndex details/>
+  </section>
+  <NextStep title="Explore sample investment records." href="/dashboard" action="Preview dashboard"/>
+ </div>
 }

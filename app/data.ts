@@ -18,4 +18,7 @@ export const holdings: {name:string; units:number; cost:number}[] = [
  {name:"Sample Equity B",units:1500,cost:225000}
 ];
 export const money = (amount:number) => new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(amount);
+export const available = 1250000;
+export const unsettled = 85000;
 export const actions = ["Deposits","Withdrawals","Transactions","Verification"];
+
